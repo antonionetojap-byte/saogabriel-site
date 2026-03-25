@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>São Gabriel Alimentos</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Barlow:wght@300;400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --vermelho: #d85314;
+    --vermelho-escuro: #b84410;
+    --amarelo: #fab50b;
+    --amarelo-claro: #fcc740;
+    --amarelo-suave: #fab50b22;
+    --creme: #fab50b;
+    --marrom: #220d09;
+    --cinza: #5a3a2a;
+    --branco: #ffffff;
+    --sombra: 0 4px 32px rgba(34,13,9,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Barlow', sans-serif;
+    background: var(--creme);
+    color: var(--marrom);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+    display: flex; align-items: center; justify-content: center;
+    padding: 0 6vw;
+    height: 72px;
+    background: rgba(250,181,11,0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(200,39,45,0.12);
+    transition: box-shadow .3s;
+  }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%; max-width: 1100px;
+  }
+  nav.scrolled { box-shadow: var(--sombra); }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.45rem;
+    font-weight: 900;
+    color: var(--vermelho);
+    letter-spacing: -0.5px;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--marrom); }
+  .nav-links { display: flex; gap: 2.2rem; list-style: none; }
+  .nav-links a {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--marrom);
+    text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--vermelho); }
+  .nav-cta {
+    background: var(--vermelho);
+    color: var(--branco) !important;
+    padding: 9px 22px;
+    border-radius: 4px;
+    transition: background .2s !important;
+  }
+  .nav-cta:hover { background: var(--vermelho-escuro) !important; color: var(--branco) !important; }
+  .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .burger span { display: block; width: 26px; height: 2px; background: var(--marrom); border-radius: 2px; transition: .3s; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 88vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 100px 6vw 80px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #fab50b 0%, #fcc740 60%, #fdd96a 100%);
+  }
+  .hero-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 4vw;
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .hero-content { flex: 1; max-width: 500px; animation: fadeUp .6s ease; }
+  .hero-tag {
+    display: inline-block;
+    background: var(--vermelho);
+    color: var(--branco);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 3px;
+    margin-bottom: 1.4rem;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5.5vw, 4.4rem);
+    font-weight: 900;
+    line-height: 1.07;
+    color: var(--marrom);
+    margin-bottom: 1.3rem;
+  }
+  .hero-title em { color: var(--vermelho); font-style: normal; }
+  .hero-sub {
+    font-size: 1.12rem;
+    color: var(--cinza);
+    line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 2.2rem;
+    font-weight: 300;
+  }
+  .btn-primary {
+    background: var(--vermelho);
+    color: var(--branco);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 15px 36px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background .2s, transform .15s;
+  }
+  .btn-primary:hover { background: var(--vermelho-escuro); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--marrom);
+    border: 2px solid var(--marrom);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 13px 32px;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all .2s;
+    margin-left: 1rem;
+  }
+  .btn-outline:hover { background: var(--marrom); color: var(--amarelo); }
+  .hero-visual {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: fadeUp .6s .15s ease;
+  }
+  .hero-visual-card {
+    position: relative;
+    width: 360px; height: 360px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, var(--vermelho) 0%, var(--vermelho-escuro) 100%);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(200,39,45,0.25);
+  }
+  .hero-visual-card img {
+    width: 90%; height: 90%;
+    object-fit: cover;
+    border-radius: 50%;
+    filter: drop-shadow(0 8px 24px rgba(0,0,0,0.18));
+  }
+  .hero-badge {
+    position: absolute;
+    bottom: 40px; right: -10px;
+    background: var(--vermelho);
+    color: var(--branco);
+    border-radius: 50%;
+    width: 110px; height: 110px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    padding: 10px;
+    box-shadow: 0 6px 20px rgba(200,39,45,0.4);
+  }
+  .hero-badge strong { font-size: 1.5rem; display: block; line-height: 1; }
+  .hero-strip {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    background: var(--vermelho);
+    height: 5px;
+  }
+
+  /* ── BANNER FLUTUANTE ── */
+  #banner-flutuante {
+    position: relative;
+    z-index: 10;
+    margin: -64px auto 0;
+    width: 90vw;
+    max-width: 1200px;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 32px 80px rgba(34,13,9,0.35);
+    aspect-ratio: 16/5;
+    min-height: 280px;
+  }
+  #banner-flutuante img {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity .8s ease;
+  }
+  #banner-flutuante img.active { opacity: 1; }
+  .banner-overlay-grad {
+    position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(34,13,9,0.6) 0%, rgba(34,13,9,0.2) 70%, transparent 100%);
+    z-index: 2;
+    display: flex; align-items: center;
+    padding: 0 6%;
+  }
+  .banner-overlay-text {
+    color: var(--branco);
+    z-index: 3;
+  }
+  .banner-overlay-text span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--amarelo);
+    display: block;
+    margin-bottom: .7rem;
+  }
+  .banner-overlay-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 3rem);
+    font-weight: 900;
+    line-height: 1.12;
+    max-width: 520px;
+  }
+  .banner-dots {
+    position: absolute; bottom: 14px; right: 20px;
+    display: flex; gap: 8px; z-index: 4;
+  }
+  .banner-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.4);
+    border: none; cursor: pointer;
+    transition: background .3s;
+  }
+  .banner-dot.active { background: var(--amarelo); }
+
+  /* ── SECTION HEADER ── */
+  .sec-header { text-align: center; margin-bottom: 3.5rem; }
+  .sec-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--marrom);
+    display: block;
+    margin-bottom: .7rem;
+  }
+  .sec-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 900;
+    color: var(--marrom);
+    line-height: 1.12;
+  }
+  .sec-title em { color: var(--vermelho); font-style: normal; }
+  .sec-line {
+    width: 60px; height: 4px;
+    background: var(--vermelho);
+    border-radius: 2px;
+    margin: 1rem auto 0;
+  }
+
+  /* ── SOBRE ── */
+  #sobre {
+    padding: 70px 6vw;
+    display: flex; justify-content: center;
+    background: #fab50b;
+  }
+  .sobre-inner {
+    display: flex; gap: 4vw; align-items: center; flex-wrap: wrap;
+    width: 100%; max-width: 1100px;
+  }
+  .sobre-imgs {
+    flex: 1; min-width: 280px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    max-width: 480px;
+  }
+  .sobre-imgs img {
+    width: 100%; border-radius: 8px;
+    object-fit: cover; height: 200px;
+    box-shadow: var(--sombra);
+    transition: transform .3s;
+  }
+  .sobre-imgs img:hover { transform: scale(1.03); }
+  .sobre-imgs img:first-child { grid-column: 1 / -1; height: 240px; }
+  .sobre-text { flex: 1; min-width: 280px; }
+  .sobre-text p {
+    color: var(--marrom);
+    line-height: 1.8;
+    font-size: 1.05rem;
+    font-weight: 400;
+    margin-bottom: 1.2rem;
+  }
+  .sobre-pillars {
+    display: flex; flex-wrap: wrap; gap: .8rem;
+    margin-top: 1.5rem;
+  }
+  .pillar {
+    background: var(--marrom);
+    border: 1.5px solid rgba(34,13,9,0.3);
+    border-radius: 4px;
+    padding: 8px 16px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--amarelo);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  }
+
+  /* ── PRODUTOS ── */
+  #produtos {
+    padding: 70px 6vw;
+    background: #fab50b;
+  }
+  #produtos .sec-header,
+  #produtos .produtos-grid { max-width: 1100px; margin-left: auto; margin-right: auto; }
+  .produtos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 2rem;
+  }
+  .produto-card {
+    background: var(--branco);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    transition: transform .3s, box-shadow .3s;
+    cursor: pointer;
+  }
+  .produto-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 48px rgba(34,13,9,0.18);
+  }
+  .produto-img {
+    width: 100%; height: 220px;
+    object-fit: contain;
+    background: linear-gradient(135deg, #fef3c7 60%, #fde68a);
+    padding: 20px;
+  }
+  .produto-body { padding: 1.4rem 1.6rem 1.8rem; }
+  .produto-body h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--marrom);
+    margin-bottom: .6rem;
+  }
+  .produto-body p {
+    font-size: .9rem;
+    color: var(--cinza);
+    line-height: 1.65;
+    font-weight: 300;
+  }
+  .produto-link {
+    display: inline-block;
+    margin-top: 1rem;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .85rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--vermelho);
+    text-decoration: none;
+    border-bottom: 2px solid var(--amarelo);
+    padding-bottom: 1px;
+    transition: color .2s;
+  }
+  .produto-link:hover { color: var(--vermelho-escuro); }
+
+  /* ── ONDE ENCONTRAR MAP ── */
+  .map-wrapper {
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 16px 56px rgba(34,13,9,0.2);
+    max-width: 900px;
+    margin: 0 auto;
+    height: 420px;
+  }
+  .map-wrapper iframe {
+    width: 100%; height: 100%;
+    border: none; display: block;
+  }
+  .map-info {
+    display: flex; justify-content: center; gap: 2.5rem; flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+  .map-info-item {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .95rem; font-weight: 600;
+    letter-spacing: 1px; text-transform: uppercase;
+    color: var(--marrom);
+  }
+  .map-info-item .mi-icon {
+    width: 36px; height: 36px;
+    background: var(--vermelho);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--branco); font-size: .95rem;
+    flex-shrink: 0;
+  }
+  #onde {
+    padding: 70px 6vw;
+    text-align: center;
+    background: linear-gradient(180deg, #fab50b 0%, #fcc740 100%);
+  }
+  #onde .sec-header,
+  .map-wrapper,
+  .map-info { max-width: 1100px; margin-left: auto; margin-right: auto; }
+  /* ── PARCEIRO ── */
+  #parceiro {
+    background: var(--vermelho);
+    padding: 70px 6vw;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .parceiro-inner {
+    display: flex; align-items: center; gap: 4vw; flex-wrap: wrap;
+    width: 100%; max-width: 1100px; margin: 0 auto;
+  }
+  .parceiro-text { flex: 1; min-width: 280px; }
+  .parceiro-text .sec-title { color: var(--branco); }
+  .parceiro-text .sec-title em { color: var(--amarelo); }
+  .parceiro-text p {
+    color: rgba(255,255,255,.8);
+    line-height: 1.75;
+    font-size: 1.05rem;
+    font-weight: 300;
+    margin: 1.2rem 0 1.8rem;
+    max-width: 480px;
+  }
+  .btn-gold {
+    background: var(--amarelo);
+    color: var(--marrom);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 15px 36px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background .2s, transform .15s;
+  }
+  .btn-gold:hover { background: #e0a010; transform: translateY(-2px); }
+  .parceiro-img { flex: 1; min-width: 280px; max-width: 480px; }
+  .parceiro-img img {
+    width: 100%; border-radius: 10px;
+    object-fit: cover; height: 320px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.25);
+  }
+
+  /* ── RECEITAS CARROSSEL ── */
+  #receitas {
+    padding: 70px 6vw;
+    background: #fab50b;
+  }
+  #receitas .sec-header { max-width: 1100px; margin-left: auto; margin-right: auto; }
+  .receitas-carousel-wrap {
+    position: relative;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .receitas-carousel {
+    overflow: hidden;
+    border-radius: 12px;
+  }
+  .receitas-track {
+    display: flex;
+    gap: 1.2rem;
+    transition: transform .45s cubic-bezier(.4,0,.2,1);
+    will-change: transform;
+  }
+  .receita-card {
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--sombra);
+    position: relative;
+    flex: 0 0 calc(25% - 0.9rem);
+    aspect-ratio: 3/4;
+    cursor: pointer;
+    transition: transform .3s;
+  }
+  .receita-card:hover { transform: translateY(-6px); }
+  .receita-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform .4s;
+    display: block;
+  }
+  .receita-card:hover img { transform: scale(1.06); }
+  .receita-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(0deg, rgba(34,13,9,.85) 0%, transparent 55%);
+    display: flex; align-items: flex-end;
+    padding: 1.2rem 1.1rem;
+  }
+  .receita-overlay span {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--branco);
+    line-height: 1.25;
+  }
+  /* Setas */
+  .car-btn {
+    position: absolute;
+    top: 50%; transform: translateY(-50%);
+    width: 46px; height: 46px;
+    border-radius: 50%;
+    background: var(--marrom);
+    color: var(--amarelo);
+    border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 16px rgba(34,13,9,.3);
+    z-index: 5;
+    transition: background .2s, transform .15s;
+  }
+  .car-btn:hover { background: var(--vermelho); transform: translateY(-50%) scale(1.08); }
+  .car-btn.prev { left: -22px; }
+  .car-btn.next { right: -22px; }
+  .car-btn:disabled { opacity: .35; cursor: default; }
+  /* Dots */
+  .car-dots {
+    display: flex; justify-content: center; gap: 8px;
+    margin-top: 1.6rem;
+  }
+  .car-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: rgba(34,13,9,.25);
+    border: none; cursor: pointer;
+    transition: background .3s, transform .2s;
+  }
+  .car-dot.active { background: var(--vermelho); transform: scale(1.3); }
+  @media (max-width: 900px) {
+    .receita-card { flex: 0 0 calc(50% - 0.6rem); }
+  }
+  @media (max-width: 560px) {
+    .receita-card { flex: 0 0 calc(100% - 0rem); }
+    .car-btn.prev { left: 4px; }
+    .car-btn.next { right: 4px; }
+  }
+
+  /* ── CONTATO ── */
+  #contato {
+    padding: 70px 6vw;
+    background: #fab50b;
+  }
+  #contato .sec-header { max-width: 1100px; margin-left: auto; margin-right: auto; }
+  .contato-wrapper {
+    display: flex; gap: 5vw; flex-wrap: wrap; align-items: flex-start;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .contato-info { flex: 1; min-width: 260px; }
+  .contato-info p {
+    color: var(--marrom);
+    line-height: 1.75;
+    font-weight: 400;
+    margin: 1rem 0 2rem;
+    font-size: 1.05rem;
+  }
+  .info-row {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 1rem;
+    font-size: .95rem;
+    color: var(--marrom);
+  }
+  .info-icon {
+    width: 38px; height: 38px;
+    background: var(--vermelho);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: var(--branco);
+    font-size: 1rem;
+  }
+  .contato-form { flex: 1.2; min-width: 280px; }
+  .form-row { display: flex; gap: 1rem; }
+  .form-group { flex: 1; margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .82rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--marrom);
+    margin-bottom: .45rem;
+  }
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1.5px solid rgba(61,43,31,.18);
+    border-radius: 6px;
+    background: var(--branco);
+    font-family: 'Barlow', sans-serif;
+    color: var(--marrom);
+    transition: border-color .2s;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--vermelho); }
+  .form-group textarea { resize: vertical; min-height: 130px; }
+  .form-msg {
+    display: none;
+    background: #d4edda; color: #155724;
+    border-radius: 6px; padding: 12px 16px;
+    font-size: .95rem; margin-top: .8rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--marrom);
+    color: rgba(255,255,255,.65);
+    padding: 48px 6vw 28px;
+  }
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .footer-top {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+  }
+  .footer-brand .nav-logo { color: var(--amarelo); font-size: 1.5rem; }
+  .footer-brand .nav-logo span { color: var(--branco); }
+  .footer-brand p { margin-top: .8rem; font-size: .9rem; max-width: 220px; line-height: 1.65; }
+  .footer-links h4 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--branco);
+    margin-bottom: 1rem;
+  }
+  .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
+  .footer-links a { color: rgba(255,255,255,.6); text-decoration: none; font-size: .9rem; transition: color .2s; }
+  .footer-links a:hover { color: var(--amarelo); }
+  .footer-social { display: flex; gap: .8rem; margin-top: 1.2rem; }
+  .soc-btn {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.1);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--branco);
+    text-decoration: none;
+    font-size: 1rem;
+    transition: background .2s;
+  }
+  .soc-btn:hover { background: var(--vermelho); }
+  .footer-bottom {
+    text-align: center;
+    padding-top: 1.5rem;
+    font-size: .82rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  /* Visível por padrão - JS habilita animações apenas quando disponível */
+  .js-ready .reveal {
+    opacity: 0; transform: translateY(28px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .js-ready .reveal.visible { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+
+  /* Tablet (769px – 1024px) */
+  @media (max-width: 1024px) {
+    .hero-title { font-size: clamp(2.2rem, 4.5vw, 3.2rem); }
+    .hero-visual-card { width: 300px; height: 300px; }
+    .sobre-imgs { max-width: 100%; }
+    .produtos-grid { grid-template-columns: repeat(2, 1fr); }
+    .parceiro-img img { height: 260px; }
+  }
+
+  /* Mobile (≤ 768px) */
+  @media (max-width: 768px) {
+    /* Nav */
+    .nav-links {
+      display: none; flex-direction: column;
+      position: fixed; inset: 72px 0 0;
+      background: #fab50b; padding: 2rem;
+      gap: 1.5rem; z-index: 99;
+      overflow-y: auto;
+    }
+    .nav-links.open { display: flex; }
+    .burger { display: flex; }
+
+    /* Hero */
+    #hero { flex-direction: column; text-align: center; padding-bottom: 80px; }
+    .hero-inner { flex-direction: column; align-items: center; }
+    .hero-content { max-width: 100%; }
+    .hero-visual { justify-content: center; order: -1; }
+    .hero-visual-card { width: 240px; height: 240px; }
+    .hero-badge { width: 90px; height: 90px; font-size: .65rem; }
+    .hero-badge strong { font-size: 1.2rem; }
+    .hero-sub { margin: 0 auto 2rem; }
+    .btn-outline { margin: .6rem 0 0; display: block; text-align: center; }
+
+    /* Banner flutuante */
+    #banner-flutuante {
+      margin: -30px auto 0;
+      width: 94vw;
+      min-height: 180px;
+      aspect-ratio: 16/7;
+    }
+    .banner-overlay-text h2 { font-size: clamp(1.2rem, 4vw, 1.8rem); }
+
+    /* Sobre */
+    .sobre-inner { flex-direction: column; }
+    .sobre-imgs { max-width: 100%; width: 100%; }
+    .sobre-imgs img:first-child { height: 180px; }
+    .sobre-imgs img { height: 150px; }
+
+    /* Produtos */
+    .produtos-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .produto-img { height: 170px; }
+
+    /* Parceiro */
+    #parceiro { text-align: center; }
+    .parceiro-inner { flex-direction: column; align-items: center; }
+    .parceiro-text { min-width: unset; width: 100%; }
+    .parceiro-text p { margin: 1.2rem auto 1.8rem; max-width: 100%; }
+    .parceiro-img { min-width: unset; width: 100%; max-width: 100%; }
+    .parceiro-img img { height: 220px; }
+
+    /* Contato */
+    .form-row { flex-direction: column; gap: 0; }
+
+    /* Footer */
+    .footer-top { flex-direction: column; }
+  }
+
+  /* Mobile pequeno (≤ 480px) */
+  @media (max-width: 480px) {
+    nav { padding: 0 4vw; }
+    #hero { padding: 90px 4vw 60px; }
+    .hero-visual-card { width: 200px; height: 200px; }
+    .hero-title { font-size: clamp(2rem, 8vw, 2.6rem); }
+
+    #banner-flutuante {
+      margin: -20px auto 0;
+      min-height: 140px;
+      aspect-ratio: 16/8;
+      border-radius: 12px;
+    }
+
+    #sobre, #produtos, #onde, #receitas, #contato, #parceiro {
+      padding: 50px 4vw;
+    }
+
+    .produtos-grid { grid-template-columns: 1fr; }
+    .produto-img { height: 200px; }
+
+    .map-wrapper { height: 300px; }
+    .map-info { flex-direction: column; align-items: center; gap: 1rem; }
+
+    .sobre-imgs { grid-template-columns: 1fr; }
+    .sobre-imgs img:first-child { grid-column: 1; height: 200px; }
+    .sobre-imgs img { height: 160px; }
+
+    .hero-badge { display: none; }
+
+    footer { padding: 36px 4vw 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#hero">São <span>Gabriel</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#sobre">Sobre nós</a></li>
+      <li><a href="#produtos">Produtos</a></li>
+      <li><a href="#onde">Onde encontrar</a></li>
+      <li><a href="#receitas">Receitas</a></li>
+      <li><a href="#contato" class="nav-cta">Contato</a></li>
+    </ul>
+    <div class="burger" id="burger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <span class="hero-tag">Qualidade que alimenta famílias</span>
+      <h1 class="hero-title">
+        Sabor <em>artesanal</em>,<br>praticidade <em>industrial</em>
+      </h1>
+      <p class="hero-sub">
+        Produtos congelados feitos com matéria-prima selecionada, tecnologia de ponta e o cuidado de quem entende que alimentar é um ato de cuidado.
+      </p>
+      <a href="#produtos" class="btn-primary">Conheça nossos produtos</a>
+      <a href="#contato" class="btn-outline">Seja parceiro</a>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-visual-card">
+        <img src="https://static.wixstatic.com/media/c1dce6_cc82cf57e4e8472ba26e638a5f545fdb~mv2.png" alt="Massa de Pastel São Gabriel" onerror="this.src='https://images.unsplash.com/photo-1601050690597-df0568f70950?w=600&q=80'">
+        <div class="hero-badge">
+          <strong>+10</strong> anos no mercado
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-strip"></div>
+</section>
+
+<!-- ── BANNER FLUTUANTE ── -->
+<div id="banner-flutuante" class="reveal">
+  <img src="https://static.wixstatic.com/media/c1dce6_a3cafd10b7d544c78e7ffa7d7504e6bc~mv2.png" class="active" alt="São Gabriel" onerror="this.src='https://images.unsplash.com/photo-1542838132-92c53300491e?w=1200&q=80'">
+  <img src="https://static.wixstatic.com/media/c1dce6_7a18b2033cb042e29b14e15350782941~mv2.jpg" alt="São Gabriel" onerror="this.src='https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=1200&q=80'">
+  <img src="https://static.wixstatic.com/media/c1dce6_4d8a0eda0ac7433e97376ffbff10c373~mv2.png" alt="São Gabriel" onerror="this.src='https://images.unsplash.com/photo-1534723452862-4c874018d66d?w=1200&q=80'">
+  <img src="https://static.wixstatic.com/media/c1dce6_ebd27769c4424c67a9f10dbe9812d2d7~mv2.jpg" alt="São Gabriel" onerror="this.src='https://images.unsplash.com/photo-1612392166886-ee8475b03af2?w=1200&q=80'">
+  <img src="https://static.wixstatic.com/media/c1dce6_f8199383fd9e41de9f6dfbfbed84b930~mv2.png" alt="São Gabriel" onerror="this.src='https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=1200&q=80'">
+  <div class="banner-overlay-grad">
+    <div class="banner-overlay-text">
+      <span>Encontre perto de você</span>
+      <h2>Nossos produtos<br>em todo o Brasil</h2>
+    </div>
+  </div>
+  <div class="banner-dots" id="bannerDots"></div>
+</div>
+
+<!-- ── SOBRE ── -->
+<section id="sobre" class="reveal">
+  <div class="sobre-inner">
+    <div class="sobre-imgs">
+      <img src="https://static.wixstatic.com/media/c1dce6_5db39a0104674d1cb97c19127005d1a9~mv2.png" alt="Indústria São Gabriel" onerror="this.src='https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=800&q=80'">
+      <img src="https://static.wixstatic.com/media/c1dce6_bc36f8b2f5f140aaa63e18eef6e1a949~mv2.png" alt="Produção" onerror="this.src='https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&q=80'">
+      <img src="https://static.wixstatic.com/media/c1dce6_1420fab3dc074f3aab4417d3825e26fa~mv2.png" alt="Câmara fria" onerror="this.src='https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=400&q=80'">
+    </div>
+    <div class="sobre-text">
+      <div class="sec-header" style="text-align:left; margin-bottom:1.5rem;">
+        <span class="sec-tag">Nossa história</span>
+        <h2 class="sec-title">Uma indústria <em>comprometida</em><br>com a excelência</h2>
+        <div class="sec-line" style="margin-left:0;"></div>
+      </div>
+      <p>Somos a São Gabriel Alimentos, uma indústria comprometida com excelência em cada etapa do processo produtivo. Acreditamos que alimentar é também um ato de cuidado — por isso investimos constantemente em tecnologia, qualidade e segurança.</p>
+      <p>Nosso compromisso vai além do produto. Trabalhamos com ética, valorizamos parcerias duradouras e colocamos o sabor genuíno em cada item que sai da nossa fábrica.</p>
+      <div class="sobre-pillars">
+        <span class="pillar">Controle de qualidade</span>
+        <span class="pillar">Tecnologia de produção</span>
+        <span class="pillar">Segurança alimentar</span>
+        <span class="pillar">Logística eficiente</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PRODUTOS ── -->
+<section id="produtos">
+  <div class="sec-header reveal">
+    <span class="sec-tag">O que fabricamos</span>
+    <h2 class="sec-title">Nossos <em>produtos</em></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="produtos-grid reveal">
+    <div class="produto-card">
+      <img class="produto-img" src="https://static.wixstatic.com/media/c1dce6_cc82cf57e4e8472ba26e638a5f545fdb~mv2.png" alt="Massa de Pastel" onerror="this.src='https://images.unsplash.com/photo-1601050690597-df0568f70950?w=400&q=80'">
+      <div class="produto-body">
+        <h3>Massa de Pastel</h3>
+        <p>Prática e versátil, ideal tanto para uso doméstico quanto profissional. Garante pastéis crocantes, saborosos e de alta qualidade.</p>
+        <a href="massa-de-pastel.html" class="produto-link">Linha completa →</a>
+      </div>
+    </div>
+    <div class="produto-card">
+      <img class="produto-img" src="https://static.wixstatic.com/media/c1dce6_64ec2e70cae24760ba7afd7361bc62ae~mv2.png" alt="Pão de Alho" onerror="this.src='https://images.unsplash.com/photo-1619985816604-01f4d3000080?w=400&q=80'">
+      <div class="produto-body">
+        <h3>Pão de Alho</h3>
+        <p>Recheado e pronto para assar, com sabor marcante e textura macia. A escolha perfeita para churrascos e momentos especiais.</p>
+        <a href="pao-de-alho.html" class="produto-link">Linha completa →</a>
+      </div>
+    </div>
+    <div class="produto-card">
+      <img class="produto-img" src="https://static.wixstatic.com/media/c1dce6_efda60995eb948eda8c49572d92ba167~mv2.png" alt="Pão Congelado" onerror="this.src='https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&q=80'">
+      <div class="produto-body">
+        <h3>Pão Congelado</h3>
+        <p>Pão tipo caseiro congelado, prático e sempre fresco para assar quando quiser. Ideal para qualquer momento do dia.</p>
+        <a href="pao-congelado.html" class="produto-link">Linha completa →</a>
+      </div>
+    </div>
+    <div class="produto-card">
+      <img class="produto-img" src="https://static.wixstatic.com/media/c1dce6_7dfe37b6c2604ab3a19ab4bfc9afa143~mv2.png" alt="Nhoque" onerror="this.src='https://images.unsplash.com/photo-1548696796-f94f40873c7b?w=400&q=80'">
+      <div class="produto-body">
+        <h3>Nhoque</h3>
+        <p>Nhoque de mandioca com textura macia e sabor caseiro. Perfeito para pratos rápidos e deliciosos com seu molho preferido.</p>
+        <a href="nhoque.html" class="produto-link">Linha completa →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ONDE ENCONTRAR ── -->
+<section id="onde">
+  <div class="sec-header reveal">
+    <span class="sec-tag">Distribuição</span>
+    <h2 class="sec-title">Onde <em>encontrar</em></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="map-wrapper reveal">
+    <iframe
+      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d117774.9!2d-51.9374!3d-23.4205!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94ecd0b1fc87bc77%3A0xa46b5bc8b42b19!2sMaringá%2C%20PR!5e0!3m2!1spt-BR!2sbr!4v1711234567890"
+      allowfullscreen=""
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title="Localização São Gabriel Alimentos">
+    </iframe>
+  </div>
+  <div class="map-info reveal">
+    <div class="map-info-item"><div class="mi-icon">📍</div><span>Paraná, Brasil</span></div>
+    <div class="map-info-item"><div class="mi-icon">🏪</div><span>Supermercados parceiros</span></div>
+    <div class="map-info-item"><div class="mi-icon">🚚</div><span>Entrega regional</span></div>
+  </div>
+</section>
+
+<!-- ── PARCEIRO ── -->
+<section id="parceiro" class="reveal">
+  <div class="parceiro-inner">
+    <div class="parceiro-text">
+      <span class="sec-tag" style="color:rgba(255,255,255,.6);">Oportunidade</span>
+      <h2 class="sec-title">Seja nosso <em>parceiro</em> comercial</h2>
+      <p>Você é distribuidor ou representante comercial? Construa uma parceria de sucesso com uma marca que cresce cada vez mais no mercado nacional.</p>
+      <a href="#contato" class="btn-gold">Fale conosco</a>
+    </div>
+    <div class="parceiro-img">
+      <img src="https://static.wixstatic.com/media/c1dce6_175388e319f247738dd826a5cca969c3~mv2.jpg" alt="Parceria comercial" onerror="this.src='https://images.unsplash.com/photo-1556761175-4b46a572b786?w=600&q=80'">
+    </div>
+  </div>
+</section>
+
+<!-- ── RECEITAS ── -->
+<section id="receitas">
+  <div class="sec-header reveal">
+    <span class="sec-tag">Inspiração</span>
+    <h2 class="sec-title">Receitas com <em>São Gabriel</em></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="receitas-carousel-wrap reveal">
+    <button class="car-btn prev" id="recPrev" onclick="recMove(-1)">&#8592;</button>
+    <div class="receitas-carousel">
+      <div class="receitas-track" id="recTrack">
+
+        <div class="receita-card">
+          <img src="https://static.wixstatic.com/media/c1dce6_353d3d9f52364cffada13440be0ba791~mv2.webp" alt="Choripan" onerror="this.src='https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=500&q=80'">
+          <div class="receita-overlay"><span>Choripan</span></div>
+        </div>
+
+        <div class="receita-card">
+          <img src="https://static.wixstatic.com/media/c1dce6_9c50e906b7754c81b53f8adc496a5acc~mv2.jpg" alt="Nhoque ao molho sugo" onerror="this.src='https://images.unsplash.com/photo-1548696796-f94f40873c7b?w=500&q=80'">
+          <div class="receita-overlay"><span>Nhoque ao molho sugo</span></div>
+        </div>
+
+        <div class="receita-card">
+          <img src="https://static.wixstatic.com/media/c1dce6_12950d739f9e44ea8ab8a9bbee8d3e73~mv2.webp" alt="Pão caseiro amanteigado" onerror="this.src='https://images.unsplash.com/photo-1509440159596-0249088772ff?w=500&q=80'">
+          <div class="receita-overlay"><span>Pão caseiro amanteigado</span></div>
+        </div>
+
+        <div class="receita-card">
+          <img src="https://static.wixstatic.com/media/c1dce6_d4715a4281eb48b5a007293a80458a75~mv2.jpg" alt="Pastel de frango com milho" onerror="this.src='https://images.unsplash.com/photo-1601050690597-df0568f70950?w=500&q=80'">
+          <div class="receita-overlay"><span>Pastel de frango com milho</span></div>
+        </div>
+
+        <div class="receita-card">
+          <img src="https://static.wixstatic.com/media/c1dce6_b7337141ffbe4b4db8772a67fa17ce76~mv2.jpg" alt="Pastelzinho de carne" onerror="this.src='https://images.unsplash.com/photo-1619985816604-01f4d3000080?w=500&q=80'">
+          <div class="receita-overlay"><span>Pastelzinho de carne</span></div>
+        </div>
+
+        <div class="receita-card">
+          <img src="https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=500&q=80" alt="Pão de alho grelhado">
+          <div class="receita-overlay"><span>Pão de alho grelhado</span></div>
+        </div>
+
+        <div class="receita-card">
+          <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?w=500&q=80" alt="Espetinho com pão de alho">
+          <div class="receita-overlay"><span>Espetinho com pão de alho</span></div>
+        </div>
+
+        <div class="receita-card">
+          <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?w=500&q=80" alt="Nhoque à bolonhesa">
+          <div class="receita-overlay"><span>Nhoque à bolonhesa</span></div>
+        </div>
+
+      </div>
+    </div>
+    <button class="car-btn next" id="recNext" onclick="recMove(1)">&#8594;</button>
+    <div class="car-dots" id="recDots"></div>
+  </div>
+</section>
+
+<!-- ── CONTATO ── -->
+<section id="contato">
+  <div class="sec-header reveal">
+    <span class="sec-tag">Fale com a gente</span>
+    <h2 class="sec-title"><em>Contate-nos</em></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="contato-wrapper reveal">
+    <div class="contato-info">
+      <p>Estamos prontos para atender distribuidores, representantes e clientes. Entre em contato e retornaremos o mais rápido possível.</p>
+      <div class="info-row">
+        <div class="info-icon">📍</div>
+        <span>Brasil</span>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">📧</div>
+        <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="dcbfb3b2a8bda8b39cafbdb3bbbdbeaeb5b9b0bdb0b5b1b9b2a8b3aff2bfb3b1f2beae">[email&#160;protected]</a></span>
+      </div>
+      <div class="info-row">
+        <div class="info-icon">📱</div>
+        <span>Instagram: @saogabrielalimentos</span>
+      </div>
+    </div>
+    <div class="contato-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nome</label>
+          <input type="text" placeholder="Seu nome" id="fNome">
+        </div>
+        <div class="form-group">
+          <label>Sobrenome</label>
+          <input type="text" placeholder="Seu sobrenome" id="fSob">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>E-mail *</label>
+          <input type="email" placeholder="seu@email.com" id="fEmail" required>
+        </div>
+        <div class="form-group">
+          <label>Telefone</label>
+          <input type="tel" placeholder="(00) 00000-0000" id="fTel">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Mensagem *</label>
+        <textarea placeholder="Como podemos ajudar?" id="fMsg" required></textarea>
+      </div>
+      <button class="btn-primary" onclick="enviarForm()">Enviar mensagem</button>
+      <div class="form-msg" id="formMsg">✅ Mensagem enviada! Entraremos em contato em breve.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="nav-logo" href="#hero">São <span>Gabriel</span></a>
+        <p>Alimentos de qualidade que alimentam famílias com sabor, cuidado e tradição.</p>
+        <div class="footer-social">
+          <a class="soc-btn" href="https://instagram.com" target="_blank" title="Instagram">📷</a>
+          <a class="soc-btn" href="https://wa.me/" target="_blank" title="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#hero">Início</a></li>
+          <li><a href="#sobre">Sobre nós</a></li>
+          <li><a href="#produtos">Produtos</a></li>
+          <li><a href="#onde">Onde encontrar</a></li>
+          <li><a href="#receitas">Receitas</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Produtos</h4>
+        <ul>
+          <li><a href="#produtos">Massa de Pastel</a></li>
+          <li><a href="#produtos">Pão de Alho</a></li>
+          <li><a href="#produtos">Pão Congelado</a></li>
+          <li><a href="#produtos">Nhoque</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 São Gabriel Alimentos — Todos os direitos reservados.</p>
+    </div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // NAV scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Burger menu
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+  document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => {
+    document.getElementById('navLinks').classList.remove('open');
+  }));
+
+  // Scroll reveal - seguro: ativa animações apenas se JS estiver funcionando
+  document.body.classList.add('js-ready');
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.05, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(r => {
+    const rect = r.getBoundingClientRect();
+    if (rect.top < window.innerHeight) {
+      r.classList.add('visible'); // já visível no carregamento
+    } else {
+      observer.observe(r);
+    }
+  });
+
+  // Banner flutuante slider
+  const bannerSlides = document.querySelectorAll('#banner-flutuante img');
+  const bannerDotsWrap = document.getElementById('bannerDots');
+  let bannerCur = 0;
+  bannerSlides.forEach((_, i) => {
+    const d = document.createElement('button');
+    d.className = 'banner-dot' + (i === 0 ? ' active' : '');
+    d.onclick = () => bannerGoTo(i);
+    bannerDotsWrap.appendChild(d);
+  });
+  function bannerGoTo(n) {
+    bannerSlides[bannerCur].classList.remove('active');
+    bannerDotsWrap.children[bannerCur].classList.remove('active');
+    bannerCur = n;
+    bannerSlides[bannerCur].classList.add('active');
+    bannerDotsWrap.children[bannerCur].classList.add('active');
+  }
+  setInterval(() => bannerGoTo((bannerCur + 1) % bannerSlides.length), 4000);
+
+  // ── RECEITAS CARROSSEL ──
+  (function() {
+    const track = document.getElementById('recTrack');
+    const dotsWrap = document.getElementById('recDots');
+    const prevBtn = document.getElementById('recPrev');
+    const nextBtn = document.getElementById('recNext');
+    if (!track) return;
+
+    const cards = track.querySelectorAll('.receita-card');
+    let perPage = 4, cur = 0;
+
+    function getPerPage() {
+      if (window.innerWidth <= 560) return 1;
+      if (window.innerWidth <= 900) return 2;
+      return 4;
+    }
+
+    function totalPages() { return Math.ceil(cards.length / perPage); }
+
+    function buildDots() {
+      dotsWrap.innerHTML = '';
+      for (let i = 0; i < totalPages(); i++) {
+        const d = document.createElement('button');
+        d.className = 'car-dot' + (i === cur ? ' active' : '');
+        d.onclick = () => goTo(i);
+        dotsWrap.appendChild(d);
+      }
+    }
+
+    function goTo(n) {
+      cur = Math.max(0, Math.min(n, totalPages() - 1));
+      // Use carousel container width divided by perPage for a reliable card width
+      const containerW = track.parentElement.offsetWidth || window.innerWidth;
+      const gap = perPage > 1 ? 16 : 0;
+      const cardW = (containerW / perPage);
+      track.style.transform = `translateX(-${cur * perPage * (cardW + gap / perPage)}px)`;
+      prevBtn.disabled = cur === 0;
+      nextBtn.disabled = cur >= totalPages() - 1;
+      dotsWrap.querySelectorAll('.car-dot').forEach((d, i) => d.classList.toggle('active', i === cur));
+    }
+
+    window.recMove = function(dir) { goTo(cur + dir); };
+
+    function init() {
+      perPage = getPerPage();
+      cur = 0;
+      buildDots();
+      goTo(0);
+    }
+
+    init();
+    window.addEventListener('resize', init);
+  })();
+  function enviarForm() {
+    const email = document.getElementById('fEmail').value;
+    const msg = document.getElementById('fMsg').value;
+    if (!email || !ms
